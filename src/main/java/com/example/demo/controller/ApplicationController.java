@@ -1,6 +1,9 @@
 package com.example.demo.controller;
 
+import jakarta.validation.Valid;
+
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,13 +22,24 @@ public class ApplicationController {
 	// 申込フォーム表示
 	@GetMapping("/application")
 	public String getApplication() {
+
 		return "application-form";
 	}
 
 	// 申込情報登録
 	@PostMapping("/application")
 	public String postApplication(
-			@ModelAttribute ApplicationForm form) {
+			//入力チェックを実行し、@RequestParamの代わりにformでまとめてパラメータを受け取る
+			@Valid @ModelAttribute ApplicationForm form,
+			//入力チェックの結果を受け取るために必要
+			BindingResult bindingResult) {
+
+		//入力チェックの結果、エラーがあった場合の処理
+		if (bindingResult.hasErrors()) {
+
+			//GETに戻るのではなく、同じPOSTリクエストで画面を再表示する
+			return "application-form";
+		}
 
 		service.registerApplication(form);
 
