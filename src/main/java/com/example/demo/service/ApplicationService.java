@@ -21,19 +21,32 @@ public class ApplicationService {
 
 		try (Connection conn = dao.getConnection()) {
 
-			// ① 申込者情報を登録してIDを取得
-			int applicantId = dao.insertApplicant(conn, form);
+			//自動コミットモードの解除
+			conn.setAutoCommit(false);
 
-			// ② 申込情報を登録
-			int result = dao.insertApplication(conn, form, applicantId);
+			try {
 
-			System.out.println(
-					result + "件追加しました");
+				// ① 申込者情報を登録してIDを取得
+				int applicantId = dao.insertApplicant(conn, form);
+
+				// ② 申込情報を登録
+				int result = dao.insertApplication(conn, form, applicantId);
+
+				//データベースへの変更を確定
+				conn.commit();
+
+				System.out.println(
+						result + "件追加しました");
+
+			} catch (SQLException e) {
+				//エラー出たらロールバック
+				conn.rollback();
+				throw e;
+			}
 
 		} catch (SQLException e) {
-
-			throw new IllegalStateException(
-					"申込情報の登録に失敗しました", e);
+			throw new IllegalStateException("申込情報の登録に失敗しました", e);
 		}
+
 	}
 }
