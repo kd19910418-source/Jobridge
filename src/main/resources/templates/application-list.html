@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <title>申込情報一覧</title>
+  </head>
+  <body>
+    <header>
+      <h1>申込情報一覧</h1>
+    </header>
+
+    <main>
+      <div th:each="list : ${applicationList}">
+        <p
+          th:text="${#temporals.format(list.receivedAt, 'yyyy-MM-dd HH:mm')}"
+        ></p>
+        <p th:text="${list.name}"></p>
+        <p th:text="${list.phone}"></p>
+        <p th:text="${list.requestType}"></p>
+        <p th:text="${list.status}"></p>
+      </div>
+    </main>
+  </body>
+</html>

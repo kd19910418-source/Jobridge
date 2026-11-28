@@ -2,11 +2,13 @@ package com.example.demo.service;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 
 import com.example.demo.dao.ApplicationDao;
 import com.example.demo.form.ApplicationForm;
+import com.example.demo.model.ApplicationListDto;
 
 import lombok.RequiredArgsConstructor;
 
@@ -43,10 +45,19 @@ public class ApplicationService {
 				conn.rollback();
 				throw e;
 			}
-
 		} catch (SQLException e) {
 			throw new IllegalStateException("申込情報の登録に失敗しました", e);
 		}
+	}
 
+	//申込リスト取得
+	public List<ApplicationListDto> getApplicationList() {
+
+		try (Connection conn = dao.getConnection()) {
+			return dao.selectApplicationList(conn);
+
+		} catch (SQLException e) {
+			throw new IllegalStateException("申込リストの取得に失敗しました", e);
+		}
 	}
 }

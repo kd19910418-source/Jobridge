@@ -1,14 +1,18 @@
 package com.example.demo.controller;
 
+import java.util.List;
+
 import jakarta.validation.Valid;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.example.demo.form.ApplicationForm;
+import com.example.demo.model.ApplicationListDto;
 import com.example.demo.service.ApplicationService;
 
 import lombok.RequiredArgsConstructor;
@@ -45,4 +49,17 @@ public class ApplicationController {
 
 		return "application-complete";
 	}
+
+	//申込情報一覧表示
+	@GetMapping("/application/list")
+	public String getApplicationList(Model model) {
+
+		List<ApplicationListDto> list = service.getApplicationList();
+
+		//HTMLに表示できるようにmodelに格納
+		model.addAttribute("applicationList", list);
+
+		return "application-list";
+	}
+
 }

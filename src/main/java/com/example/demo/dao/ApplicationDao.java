@@ -6,10 +6,13 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
 import com.example.demo.form.ApplicationForm;
+import com.example.demo.model.ApplicationListDto;
 
 @Repository
 public class ApplicationDao {
@@ -109,4 +112,41 @@ public class ApplicationDao {
 			return pStmt.executeUpdate();
 		}
 	}
+
+	//申込情報一覧のデータを取ってくる
+	public List<ApplicationListDto> selectApplicationList(Connection conn)
+			throws SQLException {
+
+		String sql = "SELECT `applications`.`received_at` AS 受付日,\r\n"
+				+ "CONCAT(`applications`.`name_sei`,\" \",`applications`.`name_mei`) AS 氏名,\r\n"
+				+ "`applications`.`phone` AS 電話番号,\r\n"
+				+ "`applications`.`request_type` AS 申込種別,\r\n"
+				+ "`applications`.`status` AS ステータス\r\n"
+				+ "FROM `applications`\r\n"
+				+ "ORDER BY `applications`.`received_at` DESC";
+
+		try (PreparedStatement pStmt = conn.prepareStatement(sql)) {
+
+			try (ResultSet rs = pStmt.executeQuery()) {
+				//selectを実行
+
+				//結果を入れるListの準備
+				List<ApplicationListDto> list = new ArrayList<>();
+
+				//結果の取り出し(dtoインスタンスを作り、listに格納していく)
+				while (rs.next()) {
+					ApplicationListDto dto = new ApplicationListDto();
+					dto.setReceivedAt(rs.getTimestamp("受付日").toLocalDateTime());
+					dto.setName(rs.getString("氏名"));
+					dto.setPhone(rs.getString("電話番号"));
+					dto.setRequestType(rs.getString("申込種別"));
+					dto.setStatus(rs.getString("ステータス"));
+					list.add(dto);
+				}
+				return list;
+			}
+
+		}
+	}
+
 }
