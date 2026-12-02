@@ -6,9 +6,10 @@ import lombok.Data;
 
 @Data
 public class ApplicationListDto {
-	public LocalDateTime receivedAt;
-	public String name;
-	public String phone;
-	public String requestType;
-	public String status;
-}
+	private Integer applicationId;
+	private LocalDateTime receivedAt;
+	private String name;
+	private String phone;
+	private String requestType;
+	private String status;
+} 

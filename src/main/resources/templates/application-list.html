@@ -11,7 +11,7 @@
     </header>
 
     <main>
-      <div th:each="list : ${applicationList}">
+      <!-- <div th:each="list : ${applicationList}">
         <p
           th:text="${#temporals.format(list.receivedAt, 'yyyy-MM-dd HH:mm')}"
         ></p>
@@ -19,7 +19,37 @@
         <p th:text="${list.phone}"></p>
         <p th:text="${list.requestType}"></p>
         <p th:text="${list.status}"></p>
+      </div> -->
+
+      <div>
+        <table class="applicationList-table">
+          <thead>
+            <th>申請日時</th>
+            <th>氏名</th>
+            <th>電話番号</th>
+            <th>申込種別</th>
+            <th>状況</th>
+            <th>詳細</th>
+          </thead>
+          <tbody>
+            <tr th:each="list : ${applicationList}">
+              <td
+                th:text="${#temporals.format(list.receivedAt, 'yyyy-MM-dd HH:mm')}"
+              ></td>
+              <td th:text="${list.name}"></td>
+              <td th:text="${list.phone}"></td>
+              <td th:text="${list.requestType}"></td>
+              <td th:text="${list.status}"></td>
+              <td>
+               <a th:href="@{/application/detail/{id}(id=${list.applicationId})}">
+                詳細表示
+               </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </main>
   </body>
 </html>
+…

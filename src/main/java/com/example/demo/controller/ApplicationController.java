@@ -9,9 +9,11 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import com.example.demo.form.ApplicationForm;
+import com.example.demo.model.ApplicationDetailDto;
 import com.example.demo.model.ApplicationListDto;
 import com.example.demo.service.ApplicationService;
 
@@ -61,5 +63,17 @@ public class ApplicationController {
 
 		return "application-list";
 	}
-
+	
+	
+	//申込情報詳細
+	@GetMapping("/application/detail/{id}")
+	public String getApplicationDetail(@PathVariable Integer id,
+			Model model) {
+		ApplicationDetailDto dto = service.getApplicationDetail(id);
+		model.addAttribute("applicationDetail", dto);
+		
+		
+		return "application-detail";
+	}
+	
 }

@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.dao.ApplicationDao;
 import com.example.demo.form.ApplicationForm;
+import com.example.demo.model.ApplicationDetailDto;
 import com.example.demo.model.ApplicationListDto;
 
 import lombok.RequiredArgsConstructor;
@@ -49,6 +50,7 @@ public class ApplicationService {
 			throw new IllegalStateException("申込情報の登録に失敗しました", e);
 		}
 	}
+	
 
 	//申込リスト取得
 	public List<ApplicationListDto> getApplicationList() {
@@ -58,6 +60,18 @@ public class ApplicationService {
 
 		} catch (SQLException e) {
 			throw new IllegalStateException("申込リストの取得に失敗しました", e);
+		}
+	}
+	
+	
+	//申込詳細取得
+	public ApplicationDetailDto getApplicationDetail(Integer id){
+		
+		try(Connection conn = dao.getConnection()){
+			return dao.selectApplicationDetail(conn, id);
+			
+		} catch (SQLException e) {
+			throw new IllegalStateException("詳細情報の取得に失敗しました",  e);
 		}
 	}
 }

@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <title>申請内容詳細</title>
+  </head>
+  <body>
+    <header>
+      <h1>申請内容詳細</h1>
+    </header>
+
+    <main>
+      <div>
+        <div>
+          <label>申込ID</label>
+          <span th:text="${applicationDetail.applicationId}"></span>
+        </div>
+        <div>
+          <label>申込者ID</label>
+          <span th:text="${applicationDetail.applicantId}"></span>
+        </div>
+        <div>
+          <label>氏名：</label>
+          <span th:text="${applicationDetail.name}"></span>
+        </div>
+        <div>
+          <label>フリガナ：</label>
+          <span th:text="${applicationDetail.nameKana}"></span>
+        </div>
+        <div>
+          <label>電話番号：</label>
+          <span th:text="${applicationDetail.phone}"></span>
+        </div>
+        <div>
+            <label>メールアドレス：</label>
+            <span th:text="${applicationDetail.email}"></span>
+        </div>
+        <div>
+            <label>申込種別：</label>
+            <span th:text="${applicationDetail.requestType}"></span>
+        </div>
+        <div>
+            <label>申込内容：</label>
+            <span th:text="${applicationDetail.message}"></span>
+        </div>
+        <div>
+            <label>申込受付日時：</label>
+            <span th:text="${#temporals.format(applicationDetail.receivedAt, 'yyyy-MM-dd HH:mm')}"></span>
+        </div>
+        <div>
+            <label>来所予定日：</label>
+            <span  th:if="${applicationDetail.visitDateTime != null}"
+                th:text="${#temporals.format(applicationDetail.visitDateTime, 'yyyy-MM-dd HH:mm')}"></span>
+            <span th:if="${applicationDetail.visitDateTime == null}">未登録</span>
+        </div>
+        <div>
+            <label>受付状況：</label>
+            <span th:text="${applicationDetail.status}"></span>
+        </div>
+        <div>
+            <label>生年月日：</label>
+            <span th:if="${applicationDetail.birthDate != null}"
+                th:text="${#temporals.format(applicationDetail.birthDate, 'yyyy/MM/dd')}"></span>
+            <span th:if="${applicationDetail.birthDate == null}">未登録</span>
+        </div>
+        <div>
+            <label>障がいの内容：</label>
+            <span th:if="${applicationDetail.disabilityDetails != null}"
+                th:text="${applicationDetail.disabilityDetails}"></span>
+            <span th:if="${applicationDetail.disabilityDetails == null}">未登録</span>
+        </div>
+        <div>
+            <label>障がい者手帳の有無：</label>
+            <span th:if="${applicationDetail.hasDisabilityCertificate == true}">有</span>
+            <span th:if="${applicationDetail.hasDisabilityCertificate == false}">無</span>
+            <span th:if="${applicationDetail.hasDisabilityCertificate == null}">未登録</span>
+        </div>
+      </div>
+
+      <a th:href="@{/application/list}" class="btn">
+        一覧に戻る
+      </a>
+
+    </main>
+  </body>
+</html>

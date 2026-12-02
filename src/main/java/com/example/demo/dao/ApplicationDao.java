@@ -12,6 +12,7 @@ import java.util.List;
 import org.springframework.stereotype.Repository;
 
 import com.example.demo.form.ApplicationForm;
+import com.example.demo.model.ApplicationDetailDto;
 import com.example.demo.model.ApplicationListDto;
 
 @Repository
@@ -113,11 +114,12 @@ public class ApplicationDao {
 		}
 	}
 
-	//申込情報一覧のデータを取ってくる
+	//申込情報一覧のデータSELECT
 	public List<ApplicationListDto> selectApplicationList(Connection conn)
 			throws SQLException {
 
-		String sql = "SELECT `applications`.`received_at` AS 受付日,\r\n"
+		String sql = "SELECT `applications`.`application_id` AS 申込ID,\r\n"
+				+ "`applications`.`received_at` AS 受付日,\r\n"
 				+ "CONCAT(`applications`.`name_sei`,\" \",`applications`.`name_mei`) AS 氏名,\r\n"
 				+ "`applications`.`phone` AS 電話番号,\r\n"
 				+ "`applications`.`request_type` AS 申込種別,\r\n"
@@ -127,8 +129,8 @@ public class ApplicationDao {
 
 		try (PreparedStatement pStmt = conn.prepareStatement(sql)) {
 
+			//selectを実行
 			try (ResultSet rs = pStmt.executeQuery()) {
-				//selectを実行
 
 				//結果を入れるListの準備
 				List<ApplicationListDto> list = new ArrayList<>();
@@ -136,6 +138,7 @@ public class ApplicationDao {
 				//結果の取り出し(dtoインスタンスを作り、listに格納していく)
 				while (rs.next()) {
 					ApplicationListDto dto = new ApplicationListDto();
+					dto.setApplicationId(rs.getInt("申込ID"));
 					dto.setReceivedAt(rs.getTimestamp("受付日").toLocalDateTime());
 					dto.setName(rs.getString("氏名"));
 					dto.setPhone(rs.getString("電話番号"));
@@ -147,6 +150,74 @@ public class ApplicationDao {
 			}
 
 		}
+	}
+	
+	
+	//申請者詳細画面のデータSELECT
+	public ApplicationDetailDto selectApplicationDetail(Connection conn, Integer id)
+			throws SQLException{
+		
+		String sql = "SELECT `applications`.`application_id` AS 申込ID,\n"
+				+ "`applicants`.`applicant_id` AS 申込者ID,\n"
+				+ "CONCAT(`applications`.`name_sei`,\" \", `applications`.`name_mei`) AS 氏名,\n"
+				+ "CONCAT(`applications`.`name_sei_kana`,\" \",`applications`.`name_mei_kana`) AS フリガナ,\n"
+				+ "`applications`.`phone` AS 電話番号,\n"
+				+ "`applications`.`email` AS メールアドレス,\n"
+				+ "`applications`.`request_type` AS 申込種別,\n"
+				+ "`applications`.`message` AS 問い合わせ内容,\n"
+				+ "`applications`.`received_at` AS 受付日,\n"
+				+ "`applications`.`visit_datetime` AS 来所予定日,\n"				
+				+ "`applications`.`status` AS ステータス,\n"
+				+ "`applicants`.`birth_date` AS 誕生年月日,\n"
+				+ "`applicants`.`disability_details` AS 障がい内容,\n"
+				+ "`applicants`.`has_disability_certificate` AS 障がい者手帳の有無\n"
+				+ "FROM `applications`\n"
+				+ "JOIN `applicants`\n"
+				+ "ON `applications`.`applicant_id` = `applicants`.`applicant_id`\n"
+				+ "WHERE `applications`.`application_id` = ?";
+		
+		try(PreparedStatement pStmt = conn.prepareStatement(sql)){
+			
+			pStmt.setInt(1, id);
+			
+			try(ResultSet rs = pStmt.executeQuery()){
+				
+				if(rs.next()) {
+					ApplicationDetailDto dto = new ApplicationDetailDto();
+					
+					dto.setApplicationId(rs.getInt("申込ID"));
+					dto.setApplicantId(rs.getInt("申込者ID"));
+					dto.setName(rs.getString("氏名"));
+					dto.setNameKana(rs.getString("フリガナ"));
+					dto.setPhone(rs.getString("電話番号"));
+					dto.setEmail(rs.getString("メールアドレス"));
+					dto.setRequestType(rs.getString("申込種別"));
+					dto.setMessage(rs.getString("問い合わせ内容"));
+					dto.setReceivedAt(rs.getTimestamp("受付日").toLocalDateTime());
+					dto.setVisitDateTime(
+							rs.getTimestamp("来所予定日") != null ? rs.getTimestamp("来所予定日").toLocalDateTime() : null
+							);
+					dto.setStatus(rs.getString("ステータス"));
+					dto.setBirthDate(
+							rs.getDate("誕生年月日") != null ? rs.getDate("誕生年月日").toLocalDate() : null
+							);
+					dto.setDisabilityDetails(rs.getString("障がい内容"));
+					
+					boolean certificate = rs.getBoolean("障がい者手帳の有無");
+					//wasNullで直前のrs(getBoolean)を確認する
+					if(rs.wasNull()) {
+						dto.setHasDisabilityCertificate(null);
+					} else {
+						dto.setHasDisabilityCertificate(certificate);					
+					}
+					
+									
+					return dto;
+				}
+				return null;
+			}
+		}
+		
 	}
 
 }
