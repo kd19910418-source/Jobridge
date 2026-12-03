@@ -11,6 +11,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
+import com.example.demo.form.ApplicationEditForm;
 import com.example.demo.form.ApplicationForm;
 import com.example.demo.model.ApplicationDetailDto;
 import com.example.demo.model.ApplicationListDto;
@@ -151,22 +152,26 @@ public class ApplicationDao {
 
 		}
 	}
-	
-	
+
 	//申請者詳細画面のデータSELECT
 	public ApplicationDetailDto selectApplicationDetail(Connection conn, Integer id)
-			throws SQLException{
-		
+			throws SQLException {
+
 		String sql = "SELECT `applications`.`application_id` AS 申込ID,\n"
 				+ "`applicants`.`applicant_id` AS 申込者ID,\n"
+				+ "`applicants`.`name_sei` AS 姓,\n"
+				+ "`applicants`.`name_mei` AS 名,\n"
+				+ "`applicants`.`name_sei_kana` AS 姓フリガナ,\n"
+				+ "`applicants`.`name_mei_kana` AS 名フリガナ,\n"
 				+ "CONCAT(`applications`.`name_sei`,\" \", `applications`.`name_mei`) AS 氏名,\n"
 				+ "CONCAT(`applications`.`name_sei_kana`,\" \",`applications`.`name_mei_kana`) AS フリガナ,\n"
 				+ "`applications`.`phone` AS 電話番号,\n"
 				+ "`applications`.`email` AS メールアドレス,\n"
+				+ "`applicants`.`address` AS 住所,\n"
 				+ "`applications`.`request_type` AS 申込種別,\n"
 				+ "`applications`.`message` AS 問い合わせ内容,\n"
 				+ "`applications`.`received_at` AS 受付日,\n"
-				+ "`applications`.`visit_datetime` AS 来所予定日,\n"				
+				+ "`applications`.`visit_datetime` AS 来所予定日,\n"
 				+ "`applications`.`status` AS ステータス,\n"
 				+ "`applicants`.`birth_date` AS 誕生年月日,\n"
 				+ "`applicants`.`disability_details` AS 障がい内容,\n"
@@ -175,47 +180,133 @@ public class ApplicationDao {
 				+ "JOIN `applicants`\n"
 				+ "ON `applications`.`applicant_id` = `applicants`.`applicant_id`\n"
 				+ "WHERE `applications`.`application_id` = ?";
-		
-		try(PreparedStatement pStmt = conn.prepareStatement(sql)){
-			
+
+		try (PreparedStatement pStmt = conn.prepareStatement(sql)) {
+
 			pStmt.setInt(1, id);
-			
-			try(ResultSet rs = pStmt.executeQuery()){
-				
-				if(rs.next()) {
+
+			try (ResultSet rs = pStmt.executeQuery()) {
+
+				if (rs.next()) {
 					ApplicationDetailDto dto = new ApplicationDetailDto();
-					
+
 					dto.setApplicationId(rs.getInt("申込ID"));
 					dto.setApplicantId(rs.getInt("申込者ID"));
+
+					dto.setNameSei(rs.getString("姓"));
+					dto.setNameMei(rs.getString("名"));
+					dto.setNameSeiKana(rs.getString("姓フリガナ"));
+					dto.setNameMeiKana(rs.getString("名フリガナ"));
+
 					dto.setName(rs.getString("氏名"));
 					dto.setNameKana(rs.getString("フリガナ"));
 					dto.setPhone(rs.getString("電話番号"));
 					dto.setEmail(rs.getString("メールアドレス"));
+					dto.setAddress(rs.getString("住所"));
+
 					dto.setRequestType(rs.getString("申込種別"));
 					dto.setMessage(rs.getString("問い合わせ内容"));
 					dto.setReceivedAt(rs.getTimestamp("受付日").toLocalDateTime());
 					dto.setVisitDateTime(
-							rs.getTimestamp("来所予定日") != null ? rs.getTimestamp("来所予定日").toLocalDateTime() : null
-							);
+							rs.getTimestamp("来所予定日") != null ? rs.getTimestamp("来所予定日").toLocalDateTime() : null);
 					dto.setStatus(rs.getString("ステータス"));
 					dto.setBirthDate(
-							rs.getDate("誕生年月日") != null ? rs.getDate("誕生年月日").toLocalDate() : null
-							);
+							rs.getDate("誕生年月日") != null ? rs.getDate("誕生年月日").toLocalDate() : null);
 					dto.setDisabilityDetails(rs.getString("障がい内容"));
-					
+
 					boolean certificate = rs.getBoolean("障がい者手帳の有無");
 					//wasNullで直前のrs(getBoolean)を確認する
-					if(rs.wasNull()) {
+					if (rs.wasNull()) {
 						dto.setHasDisabilityCertificate(null);
 					} else {
-						dto.setHasDisabilityCertificate(certificate);					
+						dto.setHasDisabilityCertificate(certificate);
 					}
-					
-									
+
 					return dto;
 				}
 				return null;
 			}
+		}
+
+	}
+
+	//Applicantsテーブルの更新
+	public void updateApplicant(Connection conn, ApplicationEditForm form)
+			throws SQLException {
+
+		String sql = "UPDATE `applicants` SET "
+				+ "`name_sei` = ?, "
+				+ "`name_mei` = ?, "
+				+ "`name_sei_kana` = ?, "
+				+ "`name_mei_kana` = ?, "
+				+ "`phone` = ?, "
+				+ "`email` = ?, "
+				+ "`address` = ?, "
+				+ "`birth_date` = ?, "
+				+ "`disability_details` = ?, "
+				+ "`has_disability_certificate` = ? "
+				+ "WHERE `applicant_id` = ?";
+
+		try (PreparedStatement pStmt = conn.prepareStatement(sql)) {
+
+			pStmt.setString(1, form.getNameSei());
+			pStmt.setString(2, form.getNameMei());
+			pStmt.setString(3, form.getNameSeiKana());
+			pStmt.setString(4, form.getNameMeiKana());
+			pStmt.setString(5, form.getPhone());
+			pStmt.setString(6, form.getEmail());
+			pStmt.setString(7, form.getAddress());
+			//PreparedStatement の setDate() は java.sql.Date を受け取るため変換必要
+			pStmt.setDate(8, form.getBirthDate() == null
+					? null
+					: java.sql.Date.valueOf(form.getBirthDate()));
+			pStmt.setString(9, form.getDisabilityDetails());
+			pStmt.setBoolean(10, form.getHasDisabilityCertificate());
+			pStmt.setInt(11, form.getApplicantId());
+			
+			pStmt.executeUpdate();
+
+		}
+
+	}
+	
+	
+	//Applicationテーブルの更新
+	public void updateApplication(Connection conn, ApplicationEditForm form)
+			throws SQLException{
+		
+		String sql = "UPDATE `applications`\n"
+				+ "SET\n"
+				+ "`name_sei`= ?,\n"
+				+ "`name_mei`= ?,\n"
+				+ "`name_sei_kana`= ?,\n"
+				+ "`name_mei_kana`= ?,\n"
+				+ "`phone`= ?,\n"
+				+ "`email`= ?,\n"
+				+ "`request_type`= ?,\n"
+				+ "`message`= ?,\n"
+				+ "`visit_datetime`= ?,\n"
+				+ "`status`= ?\n"
+				+ "WHERE `application_id` = ?";
+		
+		try(PreparedStatement pStmt = conn.prepareStatement(sql)){
+			
+			pStmt.setString(1, form.getNameSei());
+			pStmt.setString(2, form.getNameMei());
+			pStmt.setString(3, form.getNameSeiKana());
+			pStmt.setString(4, form.getNameMeiKana());
+			pStmt.setString(5, form.getPhone());
+			pStmt.setString(6, form.getEmail());
+			pStmt.setString(7, form.getRequestType());
+			pStmt.setString(8, form.getMessage());
+			pStmt.setTimestamp(9, form.getVisitDatetime() == null
+			           ? null
+			           : java.sql.Timestamp.valueOf(form.getVisitDatetime()));
+			pStmt.setString(10, form.getStatus());
+			pStmt.setInt(11, form.getApplicationId());
+			
+			pStmt.executeUpdate();
+			
 		}
 		
 	}

@@ -16,6 +16,8 @@ public class ApplicationDetailDto {
 	
 	private String phone;
 	private String email;
+    private String address;
+
 	
 	private String requestType;
 	private String message;
@@ -26,10 +28,10 @@ public class ApplicationDetailDto {
 	
 	//登録情報から
 //	private Integer applicantId;
-//    private String nameSei;
-//    private String nameMei;
-//    private String nameSeiKana;
-//    private String nameMeiKana;
+    private String nameSei;
+    private String nameMei;
+    private String nameSeiKana;
+    private String nameMeiKana;
 //    private String phone;
 //    private String email;
 

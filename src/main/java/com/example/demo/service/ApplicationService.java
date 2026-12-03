@@ -7,6 +7,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 
 import com.example.demo.dao.ApplicationDao;
+import com.example.demo.form.ApplicationEditForm;
 import com.example.demo.form.ApplicationForm;
 import com.example.demo.model.ApplicationDetailDto;
 import com.example.demo.model.ApplicationListDto;
@@ -41,7 +42,7 @@ public class ApplicationService {
 				System.out.println(
 						result + "件追加しました");
 
-			} catch (SQLException e) {
+			} catch (Exception e) {
 				//エラー出たらロールバック
 				conn.rollback();
 				throw e;
@@ -73,5 +74,39 @@ public class ApplicationService {
 		} catch (SQLException e) {
 			throw new IllegalStateException("詳細情報の取得に失敗しました",  e);
 		}
+	}
+	
+	
+	//編集結果反映
+	public void updateApplication(ApplicationEditForm form) {
+		
+		
+		try(Connection conn = dao.getConnection()){
+			
+			//自動コミットモードの解除
+			conn.setAutoCommit(false);
+			
+			try {
+				
+			dao.updateApplicant(conn, form);
+			dao.updateApplication(conn, form);
+			
+			//データベースへの変更を確定
+			conn.commit();
+			
+			} catch(Exception e) {
+				
+				//エラー出たらロールバック
+				conn.rollback();
+				throw e;
+				
+			}
+			
+		} catch(SQLException e) {
+			
+			throw new IllegalStateException("情報の更新に失敗しました", e);
+			
+		}
+		
 	}
 }

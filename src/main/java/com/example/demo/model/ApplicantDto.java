@@ -14,6 +14,7 @@ public class ApplicantDto {
 	    private String nameMeiKana;
 	    private String phone;
 	    private String email;
+	    private String address;
 
 	    private LocalDate birthDate;
 	    private String disabilityDetails;

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import com.example.demo.form.ApplicationEditForm;
 import com.example.demo.form.ApplicationForm;
 import com.example.demo.model.ApplicationDetailDto;
 import com.example.demo.model.ApplicationListDto;
@@ -67,7 +68,8 @@ public class ApplicationController {
 	
 	//申込情報詳細
 	@GetMapping("/application/detail/{id}")
-	public String getApplicationDetail(@PathVariable Integer id,
+	public String getApplicationDetail(
+			@PathVariable Integer id,
 			Model model) {
 		ApplicationDetailDto dto = service.getApplicationDetail(id);
 		model.addAttribute("applicationDetail", dto);
@@ -75,5 +77,65 @@ public class ApplicationController {
 		
 		return "application-detail";
 	}
+	
+	
+	//申込情報編集画面表示
+	@GetMapping("/application/edit/{id}")
+	public String getApplicationEdit(
+			@PathVariable Integer id,
+			Model model) {
+		
+		ApplicationDetailDto dto = service.getApplicationDetail(id);
+		
+		//分かりやすくするため、Edit用のformに詰め替え
+		 ApplicationEditForm form = new ApplicationEditForm();
+
+		    // 申込者情報
+		    form.setApplicantId(dto.getApplicantId());
+		    form.setNameSei(dto.getNameSei());
+		    form.setNameMei(dto.getNameMei());
+		    form.setNameSeiKana(dto.getNameSeiKana());
+		    form.setNameMeiKana(dto.getNameMeiKana());
+		    form.setPhone(dto.getPhone());
+		    form.setEmail(dto.getEmail());
+		    form.setAddress(dto.getAddress());
+		    form.setBirthDate(dto.getBirthDate());
+		    form.setDisabilityDetails(dto.getDisabilityDetails());
+		    form.setHasDisabilityCertificate(dto.getHasDisabilityCertificate());
+
+		    // 申込情報
+		    form.setApplicationId(dto.getApplicationId());
+		    form.setRequestType(dto.getRequestType());
+		    form.setMessage(dto.getMessage());
+		    form.setVisitDatetime(dto.getVisitDateTime());
+		    form.setStatus(dto.getStatus());
+
+		    model.addAttribute("applicationEdit", form);
+		    
+	
+		return "application-edit";
+	}
+	
+	
+	//申込情報の変更を確定させる
+	@PostMapping("/application/edit")
+	public String postApplicationEdit(
+			@Valid @ModelAttribute("applicationEdit") ApplicationEditForm form,
+			BindingResult bindingResult) {
+		
+		if(bindingResult.hasErrors()) {
+			return "application-edit";
+		}
+		
+		service.updateApplication(form);
+		
+		
+		return "redirect:/application/detail/" + form.getApplicationId();
+	}
+	
+	
+	
+	
+	
 	
 }

@@ -208,6 +208,7 @@ main {
   margin: 2em;
 }
 
+/* リスト画面 */
 .applicationList-table {
   margin: 0 auto;
   background-color: #fff;
@@ -222,11 +223,22 @@ main {
 .applicationList-table td {
   border: 1px solid;
   padding: 1em;
-  text-align: left;
+  vertical-align: middle;
+  text-align: center;
 }
 
 .applicationList-table tbody tr:hover {
   background-color: #ccc;
+}
+
+.list-status {
+  display: inline-block;
+  padding: 2px 6px;
+  margin: 1px 2px;
+  background-color: #b7d0f0;
+  color: #27c;
+  border-radius: 15px;
+  font-weight: bold;
 }
 
 /* ボタン */
@@ -238,6 +250,7 @@ main {
     color: #fff;
     text-decoration: none;
     border-radius: 5px;
+    cursor: pointer;
 }
 
 .btn:hover {
@@ -250,14 +263,33 @@ main {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* ステータス共通 */
 .application-status {
-  display: inline-block;
-  padding: 5px 12px;
-  background-color: #b7d0f0;
-  color: #27c;
-  border-radius: 15px;
-  font-weight: bold;
-  flex: 0 0 auto;
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+}
+/* 新規受付 */
+.status-new {
+    background-color: #e3f0ff;
+    color: #2874c7;
+    border: 1px solid #b7d5f5;
+}
+/* 対応中 */
+.status-progress {
+    background-color: #fff2d9;
+    color: #b7791f;
+    border: 1px solid #f3d49b;
+}
+/* 完了 */
+.status-complete {
+    background-color: #e2f3e8;
+    color: #27834b;
+    border: 1px solid #b9dfc5;
 }
 
 .applicationDetail div {
@@ -272,7 +304,17 @@ main {
 }
 
 
+/* 編集画面 */
+.application-edit {
+  border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
 
+.application-edit div {
+  display: flex;
+  padding: 1em;
+  border-bottom: 1px solid #ccc;
+}
 
 /* --------------------------------------------------------- */
 

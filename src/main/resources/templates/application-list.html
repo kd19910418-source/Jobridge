@@ -39,7 +39,12 @@
               <td th:text="${list.name}"></td>
               <td th:text="${list.phone}"></td>
               <td th:text="${list.requestType}"></td>
-              <td th:text="${list.status}"></td>
+              <td> <span class="application-status"
+          th:classappend="${list.status == '新規受付'} ? ' status-new' :
+                          (${list.status == '対応中'} ? ' status-progress' :
+                          (${list.status == '完了'} ? ' status-complete' : ''))"
+          th:text="${list.status}">
+    </span></td>
               <td>
                <a th:href="@{/application/detail/{id}(id=${list.applicationId})}">
                 詳細表示
