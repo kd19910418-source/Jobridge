@@ -247,6 +247,17 @@ main {
 /* 詳細画面 */
 .applicationDetail {
     border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.application-status {
+  display: inline-block;
+  padding: 5px 12px;
+  background-color: #b7d0f0;
+  color: #27c;
+  border-radius: 15px;
+  font-weight: bold;
+  flex: 0 0 auto;
 }
 
 .applicationDetail div {
@@ -260,9 +271,8 @@ main {
     font-weight: bold;
 }
 
-.applicationDetail span {
-    flex:1;
-}
+
+
 
 /* --------------------------------------------------------- */
 
