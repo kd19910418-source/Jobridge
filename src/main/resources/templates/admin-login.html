@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <title>管理者ログイン</title>
+  </head>
+  <body>
+
+    <header>
+      <h1>管理者ログイン</h1>
+    </header>
+
+    <main>
+        <h2>ログイン情報の入力</h2>
+
+        <div>
+            
+            <form 
+            th:action="@{/admin/login}" 
+            th:object="${adminLogin}"
+            method="post">
+
+                <div>
+                    <label>ログインID：</label>
+                    <input type="text" th:field="*{loginId}">
+                </div>
+
+                <div>
+                    <label>パスワード：</label>
+                    <input type="password" th:field="*{password}">
+                </div>
+
+                <button type="submit" class="btn">ログイン</button>
+
+            </form>
+
+        </div>
+    </main>
+  </body>
+
+</html>
