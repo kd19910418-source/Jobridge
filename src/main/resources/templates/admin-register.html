@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <title>管理者登録</title>
+  </head>
+  <body>
+    <header>
+      <h1>管理者登録</h1>
+    </header>
+
+    <main>
+      <h2>新しい管理者を登録する</h2>
+
+      <div>
+        <form
+          th:action="@{/admin/register}"
+          method="post"
+          th:object="${adminRegister}"
+        >
+          <div>
+            <label>ログインID</label>
+            <input type="text" th:field="*{loginId}" required />
+            <p class="error-message" th:errors="*{loginId}"></p>
+          </div>
+
+          <div>
+            <label>パスワード</label>
+            <input type="password" th:field="*{password}" required />
+          </div>
+          <div>
+            <label>パスワードの再入力</label>
+            <input type="password" th:field="*{confirmPassword}" required />
+            <p
+              class="error-message"
+              th:if="${#fields.hasErrors('confirmPassword')}"
+              th:errors="*{confirmPassword}"
+            ></p>
+          </div>
+
+          <div>
+            <label>管理者名</label>
+            <input type="text" th:field="*{displayName}" required />
+          </div>
+
+          <button type="submit">登録する</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

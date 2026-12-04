@@ -44,7 +44,6 @@ public class ApplicationController {
 		//入力チェックの結果、エラーがあった場合の処理
 		if (bindingResult.hasErrors()) {
 
-			//GETに戻るのではなく、同じPOSTリクエストで画面を再表示する
 			return "application-form";
 		}
 

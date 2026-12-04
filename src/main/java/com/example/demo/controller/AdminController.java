@@ -1,0 +1,97 @@
+package com.example.demo.controller;
+
+import jakarta.validation.Valid;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
+
+import com.example.demo.form.AdminRegisterForm;
+import com.example.demo.service.AdminAuthService;
+
+import lombok.RequiredArgsConstructor;
+
+@RequiredArgsConstructor
+@Controller
+public class AdminController {
+
+	private final AdminAuthService adminService;
+	
+	//管理者登録画面呼び出し
+	@GetMapping("/admin/register")
+	public String getAdminRegister(Model model) {
+		
+		AdminRegisterForm form = new AdminRegisterForm();
+		
+		model.addAttribute("adminRegister", form);
+		
+		return "admin-register";
+		
+	}
+	
+	
+	//管理者登録のPOSTを受け取る
+	@PostMapping("/admin/register")
+	public String postAdminRegistr(
+			@Valid @ModelAttribute("adminRegister") AdminRegisterForm form,
+			BindingResult bindingResult) {
+		
+		if(bindingResult.hasErrors()) {
+			return "admin-register";
+		}
+		
+		if(!form.getPassword().equals(form.getConfirmPassword())  ) {
+			
+			 bindingResult.rejectValue(
+			            "confirmPassword",
+			            "password.mismatch",
+			            "パスワードが一致しません"
+			        );
+			 
+			return "admin-register";
+		}
+		
+		try {
+			
+			adminService.registerAdmin(form);
+			
+		//Service側で発生させた例外をController側で受け取る
+		}catch(IllegalArgumentException e) {
+			
+			bindingResult.rejectValue(
+					//エラーを表示するFormの項目
+	                "loginId",
+	                //エラーコード
+	                "loginId.duplicate",
+	                //Service側で設定したエラーメッセージ
+	                e.getMessage());
+			
+			return "admin-register";
+			
+		}
+		
+		return "redirect:/admin/register/complete";
+	}
+	
+	
+	//管理者登録完了画面
+	@GetMapping("/admin/register/complete")
+	public String getAdminRegisterComplete() {
+		
+		return "admin-register-complete";
+		
+	}
+	
+	
+	//管理者画面のトップ呼び出し
+	@GetMapping("/admin/top")
+	public String getAdminTop() {
+		
+		return "admin-top";		
+		
+	}
+	
+}
