@@ -6,40 +6,39 @@
     <title>管理者ログイン</title>
   </head>
   <body>
-
     <header>
       <h1>管理者ログイン</h1>
     </header>
 
     <main>
-        <h2>ログイン情報の入力</h2>
+      <h2>ログイン情報の入力</h2>
 
-        <div>
-            
-            <form 
-            th:action="@{/admin/login}" 
-            th:object="${adminLogin}"
-            method="post">
+      <div>
+        <form
+          th:action="@{/admin/login}"
+          th:object="${adminLogin}"
+          method="post"
+        >
+          <div>
+            <label>ログインID：</label>
+            <input type="text" th:field="*{loginId}" />
+          </div>
 
-                <div>
-                    <label>ログインID：</label>
-                    <input type="text" th:field="*{loginId}">
-                </div>
+          <div>
+            <label>パスワード：</label>
+            <input type="password" th:field="*{password}" />
+          </div>
 
-                <div>
-                    <label>パスワード：</label>
-                    <input type="password" th:field="*{password}">
-                </div>
+          <!-- エラー時のメッセージ -->
+          <p class="error-message" th:errors="*{loginId}"></p>
 
-                <!-- エラー時のメッセージ -->
-                <p class="error-message" th:errors="*{loginId}"></p>
+          <button type="submit" class="btn">ログイン</button>
+        </form>
 
-                <button type="submit" class="btn">ログイン</button>
+      </div>
 
-            </form>
+      <a th:href="@{/admin/top}">管理者トップページへ戻る</a>
 
-        </div>
     </main>
   </body>
-
 </html>

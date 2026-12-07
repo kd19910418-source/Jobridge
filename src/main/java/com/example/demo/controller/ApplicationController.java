@@ -2,6 +2,7 @@ package com.example.demo.controller;
 
 import java.util.List;
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 
 import org.springframework.stereotype.Controller;
@@ -55,7 +56,7 @@ public class ApplicationController {
 	//申込情報一覧表示
 	@GetMapping("/application/list")
 	public String getApplicationList(Model model) {
-
+		
 		List<ApplicationListDto> list = service.getApplicationList();
 
 		//HTMLに表示できるようにmodelに格納
@@ -69,10 +70,13 @@ public class ApplicationController {
 	@GetMapping("/application/detail/{id}")
 	public String getApplicationDetail(
 			@PathVariable Integer id,
-			Model model) {
+			Model model
+			) {
+		
+		
+		
 		ApplicationDetailDto dto = service.getApplicationDetail(id);
 		model.addAttribute("applicationDetail", dto);
-		
 		
 		return "application-detail";
 	}
@@ -82,7 +86,13 @@ public class ApplicationController {
 	@GetMapping("/application/edit/{id}")
 	public String getApplicationEdit(
 			@PathVariable Integer id,
-			Model model) {
+			Model model,
+			HttpSession session) {
+		
+		 // ログイン状態の確認
+	    if (session.getAttribute("adminUser") == null) {
+	        return "redirect:/admin/login";
+	    }
 		
 		ApplicationDetailDto dto = service.getApplicationDetail(id);
 		
@@ -120,7 +130,10 @@ public class ApplicationController {
 	@PostMapping("/application/edit")
 	public String postApplicationEdit(
 			@Valid @ModelAttribute("applicationEdit") ApplicationEditForm form,
-			BindingResult bindingResult) {
+			BindingResult bindingResult
+			) {
+		
+		
 		
 		if(bindingResult.hasErrors()) {
 			return "application-edit";
