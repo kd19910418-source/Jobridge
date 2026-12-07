@@ -7,21 +7,17 @@
   </head>
   <body>
     <header>
-      <h1>申込情報一覧</h1>
+      <h1>>Jobridge 問い合わせ内容管理ツール</h1>
+      <form th:action="@{/admin/logout}" method="get">
+        <button type="submit">ログアウト</button>
+      </form>
     </header>
 
     <main>
-      <!-- <div th:each="list : ${applicationList}">
-        <p
-          th:text="${#temporals.format(list.receivedAt, 'yyyy-MM-dd HH:mm')}"
-        ></p>
-        <p th:text="${list.name}"></p>
-        <p th:text="${list.phone}"></p>
-        <p th:text="${list.requestType}"></p>
-        <p th:text="${list.status}"></p>
-      </div> -->
 
       <div>
+        <h2>申込情報一覧</h2>
+        
         <table class="applicationList-table">
           <thead>
             <th>申請日時</th>
@@ -39,16 +35,22 @@
               <td th:text="${list.name}"></td>
               <td th:text="${list.phone}"></td>
               <td th:text="${list.requestType}"></td>
-              <td> <span class="application-status"
-          th:classappend="${list.status == '新規受付'} ? ' status-new' :
+              <td>
+                <span
+                  class="application-status"
+                  th:classappend="${list.status == '新規受付'} ? ' status-new' :
                           (${list.status == '対応中'} ? ' status-progress' :
                           (${list.status == '完了'} ? ' status-complete' : ''))"
-          th:text="${list.status}">
-    </span></td>
+                  th:text="${list.status}"
+                >
+                </span>
+              </td>
               <td>
-               <a th:href="@{/application/detail/{id}(id=${list.applicationId})}">
-                詳細表示
-               </a>
+                <a
+                  th:href="@{/application/detail/{id}(id=${list.applicationId})}"
+                >
+                  詳細表示
+                </a>
               </td>
             </tr>
           </tbody>

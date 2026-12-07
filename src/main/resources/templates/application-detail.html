@@ -7,10 +7,14 @@
   </head>
   <body>
     <header>
-      <h1>申請内容詳細</h1>
+      <h1>Jobridge 問い合わせ内容管理ツール</h1>
+      <form th:action="@{/admin/logout}" method="get">
+        <button type="submit">ログアウト</button>
+      </form>
     </header>
 
     <main>
+      <h2>申請内容詳細</h2>
       <div class="applicationDetail">
         <div>
           <label>申込ID</label>

@@ -24,7 +24,8 @@ public class WebConfig implements WebMvcConfigurer {
 		registry.addInterceptor(adminLoginiInterceptor).addPathPatterns(
 				"/application/list",
 				"/application/detail/**",
-				"/application/edit/**"
+				"/application/edit/**",
+				"/admin/logout"
 				);
 	}
 	

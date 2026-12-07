@@ -8,10 +8,14 @@
 
   <body>
     <header>
-      <h2>申込情報編集</h2>
+      <h1>Jobridge 問い合わせ内容管理ツール</h1>
+      <form th:action="@{/admin/logout}" method="get">
+        <button type="submit">ログアウト</button>
+      </form>
     </header>
 
     <main>
+      <h2>申込情報編集</h2>
       <div class="application-edit">
         <form
           th:action="@{/application/edit}"

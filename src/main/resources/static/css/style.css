@@ -208,6 +208,10 @@ main {
   margin: 2em;
 }
 
+h2 {
+  margin-bottom: 1em;
+}
+
 /* リスト画面 */
 .applicationList-table {
   margin: 0 auto;

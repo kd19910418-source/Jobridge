@@ -1,0 +1,25 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>ログアウト確認</title>
+</head>
+<body>
+    <header>
+        <h1>Jobridge 問い合わせ内容管理ツール</h1>
+    </header>
+
+    <main>
+        <h2>ログアウト確認</h2>
+
+        <p>ログアウトしますか？</p>
+
+        <form th:action="@{/admin/logout}" method="post">
+            <button type="submit">はい（ログアウト）</button>
+        </form>
+
+        <a th:href="@{/application/list}">いいえ（申込一覧に戻る）</a>
+    </main>
+</body>
+</html>
