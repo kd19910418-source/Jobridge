@@ -31,6 +31,9 @@
                     <input type="password" th:field="*{password}">
                 </div>
 
+                <!-- エラー時のメッセージ -->
+                <p class="error-message" th:errors="*{loginId}"></p>
+
                 <button type="submit" class="btn">ログイン</button>
 
             </form>

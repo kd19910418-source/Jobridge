@@ -108,20 +108,27 @@ public class AdminController {
 	@PostMapping("/admin/login")
 	public String postAdminLogin(
 			@ModelAttribute("adminLogin") AdminLoginForm form,
+			BindingResult bindingResult,
 			//ログイン情報を持つためのセッションスコープの準備
 			HttpSession session) {
 
 
-		//		パスワード認証処理の呼び出し
+		//パスワード認証処理の呼び出し
 		AdminUserDto dto = adminService.adminAuth(form.getLoginId(), form.getPassword());
 
-		//ログインフォームにセット
-		AdminLoginForm adminform = new AdminLoginForm();
+		//IDもしくはパスワード不一致でnullが返ってきた場合
+		if(dto == null) {
+			
+			bindingResult.rejectValue("loginId", "login.failed","ID もしくは パスワードが違います");
+			return "admin-login";
+			
+		}
+		
+		//認証成功時、管理者情報をセッションスコープに保存		
+		session.setAttribute("adminUser", dto);
 		
 		
-		
-		
-		return "";
+		return "redirect:/application/list";
 
 	}
 
