@@ -126,17 +126,44 @@
         </div>
 
         <div th:each="usage : ${serviceUsageList}">
-          <label>利用期間：</label>
-          <span
-            th:text="${#temporals.format(usage.usageStartDate, 'yyyy/MM/dd')}"
-          ></span>
-          <span> ～ </span>
-          <span
-            th:if="${usage.usageEndDate != null}"
-            th:text="${#temporals.format(usage.usageEndDate, 'yyyy/MM/dd')}"
-          ></span>
-          <span th:if="${usage.usageEndDate == null}">利用中</span>
-        </div>
+    <label>利用期間：</label>
+
+    <span th:text="${#temporals.format(usage.usageStartDate, 'yyyy/MM/dd')}"></span>
+
+    <span> ～ </span>
+
+    <span
+        th:if="${usage.usageEndDate != null}"
+        th:text="${#temporals.format(usage.usageEndDate, 'yyyy/MM/dd')}"
+    ></span>
+
+    <span th:if="${usage.usageEndDate == null}">利用中</span>
+
+    <a
+        class="btn"
+        th:href="@{/service-usage/edit/{id}(id=${usage.usageId}, applicationId=${applicationDetail.applicationId})}"
+    >
+        編集
+    </a>
+    <form
+    th:action="@{/service-usage/delete/{id}(id=${usage.usageId})}"
+    method="post"
+>
+    <input
+        type="hidden"
+        name="applicationId"
+        th:value="${applicationDetail.applicationId}"
+    />
+
+    <button
+        class="btn delete-btn"
+        type="submit"
+        onclick="return confirm('この利用履歴を削除しますか？');"
+    >
+        削除
+    </button>
+</form>
+</div>
 
         <form th:action="@{/service-usage/register}" method="get">
           <input

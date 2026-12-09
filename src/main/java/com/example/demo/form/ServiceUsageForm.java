@@ -9,6 +9,7 @@ import lombok.Data;
 @Data
 public class ServiceUsageForm {
 
+	private Integer usageId;
     private Integer applicantId;
     private Integer applicationId;
     

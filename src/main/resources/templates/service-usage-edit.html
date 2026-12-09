@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>サービス利用履歴編集</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+    <header class="admin-header">
+        <h1>Jobridge 問い合わせ内容管理ツール</h1>
+        <div class="admin-header-links">
+            <a class="header-btn" th:href="@{/admin/top}">管理者トップ</a>
+            <a class="header-btn" th:href="@{/admin/logout}">ログアウト</a>
+        </div>
+    </header>
+
+    <main>
+        <h2>サービス利用履歴編集</h2>
+
+        <form th:action="@{/service-usage/edit}" th:object="${serviceUsageForm}" method="post">
+
+            <input type="hidden" th:field="*{usageId}">
+            <input type="hidden" th:field="*{applicantId}">
+            <input type="hidden" th:field="*{applicationId}">
+
+            <div>
+                <label>利用開始日</label>
+                <input type="date" th:field="*{usageStartDate}" required>
+            </div>
+
+            <div>
+                <label>利用終了日</label>
+                <input type="date" th:field="*{usageEndDate}">
+            </div>
+
+            <button class="btn" type="submit">更新</button>
+            <a th:href="@{/application/list}" class="btn"> 一覧に戻る </a>
+        </form>
+    </main>
+
+</body>
+</html>
