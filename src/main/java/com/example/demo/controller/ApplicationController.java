@@ -73,8 +73,6 @@ public class ApplicationController {
 			Model model
 			) {
 		
-		
-		
 		ApplicationDetailDto dto = service.getApplicationDetail(id);
 		model.addAttribute("applicationDetail", dto);
 		
@@ -146,8 +144,28 @@ public class ApplicationController {
 	}
 	
 	
-	
-	
+	// 申込情報削除確認画面
+	@GetMapping("/application/delete/{id}")
+	public String getApplicationDelete(
+	        @PathVariable Integer id,
+	        Model model) {
+
+	    ApplicationDetailDto dto = service.getApplicationDetail(id);
+	    model.addAttribute("applicationDetail", dto);
+
+	    return "application-delete-confirm";
+	}
+
+
+	// 申込情報削除実行
+	@PostMapping("/application/delete/{id}")
+	public String postApplicationDelete(
+	        @PathVariable Integer id) {
+
+	    service.deleteApplication(id);
+
+	    return "redirect:/application/list";
+	}
 	
 	
 }

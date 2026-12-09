@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>申込情報削除確認</title>
+</head>
+<body>
+
+    <h1>申込情報削除確認</h1>
+
+    <p>以下の申込情報を削除してもよろしいですか？</p>
+
+    <p>
+        申込者：
+        <span th:text="${applicationDetail.nameSei}"></span>
+        <span th:text="${applicationDetail.nameMei}"></span>
+    </p>
+
+    <p>
+        申込種別：
+        <span th:text="${applicationDetail.requestType}"></span>
+    </p>
+
+    <p>
+        申込ID：
+        <span th:text="${applicationDetail.applicationId}"></span>
+    </p>
+
+    <form th:action="@{/application/delete/{id}(id=${applicationDetail.applicationId})}"
+          method="post">
+        <button type="submit">はい、削除する</button>
+    </form>
+
+    <a th:href="@{/application/detail/{id}(id=${applicationDetail.applicationId})}">
+        いいえ、詳細画面に戻る
+    </a>
+
+</body>
+</html>

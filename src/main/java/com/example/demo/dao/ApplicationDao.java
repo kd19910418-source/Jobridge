@@ -310,5 +310,21 @@ public class ApplicationDao {
 		}
 		
 	}
+	
+	
+	// Applicationテーブルの削除
+	public void deleteApplication(Connection conn, Integer applicationId)
+	        throws SQLException {
+
+	    String sql = "DELETE FROM `applications` "
+	            + "WHERE `application_id` = ?";
+
+	    try (PreparedStatement pStmt = conn.prepareStatement(sql)) {
+
+	        pStmt.setInt(1, applicationId);
+
+	        pStmt.executeUpdate();
+	    }
+	}
 
 }

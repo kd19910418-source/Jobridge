@@ -87,8 +87,14 @@ public class AdminController {
 
 	//管理者画面のトップ呼び出し
 	@GetMapping("/admin/top")
-	public String getAdminTop() {
+	public String getAdminTop(
+			Model model,
+			HttpSession session) {
 
+		AdminUserDto adminUser = (AdminUserDto)session.getAttribute("adminUser");
+		
+		model.addAttribute("adminUser", adminUser);
+		
 		return "admin-top";
 
 	}

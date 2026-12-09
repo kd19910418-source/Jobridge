@@ -109,4 +109,36 @@ public class ApplicationService {
 		}
 		
 	}
+	
+	
+	// 申込情報削除
+	public void deleteApplication(Integer applicationId) {
+
+	    try (Connection conn = dao.getConnection()) {
+
+	        // 自動コミットモードの解除
+	        conn.setAutoCommit(false);
+
+	        try {
+
+	            // 申込情報を削除
+	            dao.deleteApplication(conn, applicationId);
+
+	            // データベースへの変更を確定
+	            conn.commit();
+
+	        } catch (Exception e) {
+
+	            // エラーが出たらロールバック
+	            conn.rollback();
+	            throw e;
+
+	        }
+
+	    } catch (SQLException e) {
+
+	        throw new IllegalStateException("申込情報の削除に失敗しました", e);
+
+	    }
+	}
 }

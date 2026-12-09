@@ -25,7 +25,11 @@ public class WebConfig implements WebMvcConfigurer {
 				"/application/list",
 				"/application/detail/**",
 				"/application/edit/**",
-				"/admin/logout"
+				"/admin/logout",
+				"/admin/top",
+				 "/admin/register",
+				 "/admin/register/**",
+				 "/application/delete/**"
 				);
 	}
 	
