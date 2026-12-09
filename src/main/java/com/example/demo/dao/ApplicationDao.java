@@ -261,7 +261,9 @@ public class ApplicationDao {
 					? null
 					: java.sql.Date.valueOf(form.getBirthDate()));
 			pStmt.setString(9, form.getDisabilityDetails());
-			pStmt.setBoolean(10, form.getHasDisabilityCertificate());
+			pStmt.setObject(10, form.getHasDisabilityCertificate() == null
+			        ? null
+			        : form.getHasDisabilityCertificate());
 			pStmt.setInt(11, form.getApplicantId());
 			
 			pStmt.executeUpdate();
