@@ -11,43 +11,65 @@
     </header>
 
     <main>
-      <form th:action="@{/application}" method="post">
+      <h2>見学・相談のお申し込み</h2>
+
+      <form
+        th:action="@{/application}"
+        method="post"
+        th:object="${applicationForm}"
+      >
         <div>
           <label>姓</label>
-          <input type="text" name="name_sei" required />
+          <input type="text" th:field="*{name_sei}" required />
+          <p class="error-message" th:errors="*{name_sei}"></p>
         </div>
+
         <div>
           <label>名</label>
-          <input type="text" name="name_mei" required />
+          <input type="text" th:field="*{name_mei}" required />
+          <p class="error-message" th:errors="*{name_mei}"></p>
         </div>
+
         <div>
           <label>セイ（カナ）</label>
-          <input type="text" name="name_sei_kana" required />
+          <input type="text" th:field="*{name_sei_kana}" required />
+          <p class="error-message" th:errors="*{name_sei_kana}"></p>
         </div>
+
         <div>
           <label>メイ（カナ）</label>
-          <input type="text" name="name_mei_kana" required />
+          <input type="text" th:field="*{name_mei_kana}" required />
+          <p class="error-message" th:errors="*{name_mei_kana}"></p>
         </div>
+
         <div>
           <label>電話番号</label>
-          <input type="tel" name="phone" required />
+          <input type="tel" th:field="*{phone}" required />
+          <p class="error-message" th:errors="*{phone}"></p>
         </div>
+
         <div>
           <label>メールアドレス</label>
-          <input type="email" name="email" required />
+          <input type="email" th:field="*{email}" required />
+          <p class="error-message" th:errors="*{email}"></p>
         </div>
+
         <div>
           <label>申込内容</label>
-          <select name="request_type">
+          <select th:field="*{request_type}" required>
             <option value="">選択してください</option>
             <option value="見学･体験希望">見学・体験希望</option>
             <option value="その他">その他</option>
           </select>
+          <p class="error-message" th:errors="*{request_type}"></p>
         </div>
+
         <div>
           <label>お問い合わせ内容</label>
-          <textarea name="message"></textarea>
+          <textarea th:field="*{message}" required></textarea>
+          <p class="error-message" th:errors="*{message}"></p>
         </div>
+
         <button type="submit">送信する</button>
       </form>
     </main>

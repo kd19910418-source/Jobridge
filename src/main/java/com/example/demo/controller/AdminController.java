@@ -113,11 +113,16 @@ public class AdminController {
 	//ログイン処理
 	@PostMapping("/admin/login")
 	public String postAdminLogin(
-			@ModelAttribute("adminLogin") AdminLoginForm form,
+			@Valid @ModelAttribute("adminLogin") AdminLoginForm form,
 			BindingResult bindingResult,
 			//ログイン情報を持つためのセッションの準備
 			HttpSession session) {
 
+		// 入力チェック
+	    if (bindingResult.hasErrors()) {
+	        return "admin-login";
+	    }
+		
 		//パスワード認証処理の呼び出し
 		AdminUserDto dto = adminService.adminAuth(form.getLoginId(), form.getPassword());
 
@@ -132,7 +137,7 @@ public class AdminController {
 		//認証成功時、管理者情報をセッションに保存		
 		session.setAttribute("adminUser", dto);
 
-		return "redirect:/application/list";
+		return "redirect:/admin/top";
 
 	}
 	

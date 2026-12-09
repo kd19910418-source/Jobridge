@@ -29,8 +29,10 @@ public class ApplicationController {
 
 	// 申込フォーム表示
 	@GetMapping("/application")
-	public String getApplication() {
+	public String getApplication(Model model) {
 
+		model.addAttribute("applicationForm", new ApplicationForm());
+		
 		return "application-form";
 	}
 
@@ -38,7 +40,7 @@ public class ApplicationController {
 	@PostMapping("/application")
 	public String postApplication(
 			//入力チェックを実行し、@RequestParamの代わりにformでまとめてパラメータを受け取る
-			@Valid @ModelAttribute ApplicationForm form,
+			@Valid @ModelAttribute("applicationForm") ApplicationForm form,
 			//入力チェックの結果を受け取るために必要
 			BindingResult bindingResult) {
 

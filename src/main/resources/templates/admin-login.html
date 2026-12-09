@@ -22,22 +22,21 @@
           <div>
             <label>ログインID：</label>
             <input type="text" th:field="*{loginId}" />
+            <p class="error-message" th:errors="*{loginId}"></p>
           </div>
 
           <div>
             <label>パスワード：</label>
             <input type="password" th:field="*{password}" />
+            <p class="error-message" th:errors="*{password}"></p>
           </div>
 
-          <!-- エラー時のメッセージ -->
-          <p class="error-message" th:errors="*{loginId}"></p>
+         
 
           <button type="submit" class="btn">ログイン</button>
         </form>
 
       </div>
-
-      <a th:href="@{/admin/top}">管理者トップページへ戻る</a>
 
     </main>
   </body>

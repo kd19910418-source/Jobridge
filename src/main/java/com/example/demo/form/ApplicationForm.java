@@ -23,6 +23,7 @@ public class ApplicationForm {
 	@NotBlank
 	@Email
 	private String email;
+	@NotBlank
 	private String request_type;
 	@NotBlank
 	private String message;
