@@ -23,13 +23,14 @@ public class WebConfig implements WebMvcConfigurer {
 		//addPathPatterns() で指定したURLに対しては、GET・POSTなどのHTTPメソッドに関係なくInterceptorが適用される
 		registry.addInterceptor(adminLoginiInterceptor).addPathPatterns(
 				"/application/list",
-				"/application/detail/**",
-				"/application/edit/**",
-				"/admin/logout",
-				"/admin/top",
-				 "/admin/register",
-				 "/admin/register/**",
-				 "/application/delete/**"
+		        "/application/detail/**",
+		        "/application/edit/**",
+		        "/application/delete/**",
+		        "/service-usage/register",
+		        "/admin/logout",
+		        "/admin/top",
+		        "/admin/register",
+		        "/admin/register/**"
 				);
 	}
 	

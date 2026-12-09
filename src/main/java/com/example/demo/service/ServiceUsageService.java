@@ -32,4 +32,26 @@ public class ServiceUsageService {
                     "サービス利用履歴の取得に失敗しました", e);
         }
     }
+    
+    
+    //登録処理
+    public void registerServiceUsage(ServiceUsage usage) {
+
+        try (Connection conn = applicationDao.getConnection()) {
+
+            conn.setAutoCommit(false);
+
+            try {
+                serviceUsageDao.insertServiceUsage(conn, usage);
+                conn.commit();
+
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+
+        } catch (SQLException e) {
+            throw new IllegalStateException("サービス利用実績の登録に失敗しました", e);
+        }
+    }
 }

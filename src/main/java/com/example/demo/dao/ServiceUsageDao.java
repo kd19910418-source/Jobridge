@@ -56,4 +56,31 @@ public class ServiceUsageDao {
             }
         }
     }
+    
+    
+    //DB登録
+    public int insertServiceUsage(Connection conn, ServiceUsage usage) throws SQLException {
+
+        String sql = """
+                INSERT INTO service_usages (
+                    applicant_id,
+                    usage_start_date,
+                    usage_end_date
+                ) VALUES (?, ?, ?)
+                """;
+
+        try (PreparedStatement pStmt = conn.prepareStatement(sql)) {
+
+            pStmt.setInt(1, usage.getApplicantId());
+            pStmt.setDate(2, java.sql.Date.valueOf(usage.getUsageStartDate()));
+
+            if (usage.getUsageEndDate() != null) {
+                pStmt.setDate(3, java.sql.Date.valueOf(usage.getUsageEndDate()));
+            } else {
+                pStmt.setNull(3, java.sql.Types.DATE);
+            }
+
+            return pStmt.executeUpdate();
+        }
+    }
 }

@@ -137,6 +137,22 @@
           ></span>
           <span th:if="${usage.usageEndDate == null}">利用中</span>
         </div>
+
+        <form th:action="@{/service-usage/register}" method="get">
+          <input
+            type="hidden"
+            name="applicantId"
+            th:value="${applicationDetail.applicantId}"
+          />
+
+          <input
+            type="hidden"
+            name="applicationId"
+            th:value="${applicationDetail.applicationId}"
+          />
+
+          <button class="btn" type="submit">利用実績を登録</button>
+        </form>
       </div>
 
       <a th:href="@{/application/list}" class="btn"> 一覧に戻る </a>
