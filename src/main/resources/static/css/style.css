@@ -387,6 +387,10 @@ h2 {
   white-space: pre-wrap;
 }
 
+.service-usage-title {
+    margin-top: 1.5rem;
+}
+
 /* 削除ボタン */
 .delete-btn {
   background-color: #c0392b;

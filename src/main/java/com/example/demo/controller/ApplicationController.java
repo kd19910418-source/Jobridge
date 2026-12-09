@@ -17,7 +17,9 @@ import com.example.demo.form.ApplicationEditForm;
 import com.example.demo.form.ApplicationForm;
 import com.example.demo.model.ApplicationDetailDto;
 import com.example.demo.model.ApplicationListDto;
+import com.example.demo.model.ServiceUsage;
 import com.example.demo.service.ApplicationService;
+import com.example.demo.service.ServiceUsageService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -26,6 +28,7 @@ import lombok.RequiredArgsConstructor;
 public class ApplicationController {
 
 	private final ApplicationService service;
+	private final ServiceUsageService serviceUsageService;
 
 	// 申込フォーム表示
 	@GetMapping("/application")
@@ -77,6 +80,11 @@ public class ApplicationController {
 		
 		ApplicationDetailDto dto = service.getApplicationDetail(id);
 		model.addAttribute("applicationDetail", dto);
+		
+		 // 申込者の利用履歴を取得
+	    List<ServiceUsage> usageList =
+	            serviceUsageService.getServiceUsages(dto.getApplicantId());
+	    model.addAttribute("serviceUsageList", usageList);
 		
 		return "application-detail";
 	}

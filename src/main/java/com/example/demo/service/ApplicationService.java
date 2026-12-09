@@ -39,8 +39,6 @@ public class ApplicationService {
 				//データベースへの変更を確定
 				conn.commit();
 
-				System.out.println(
-						result + "件追加しました");
 
 			} catch (Exception e) {
 				//エラー出たらロールバック

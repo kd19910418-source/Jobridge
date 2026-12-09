@@ -6,7 +6,7 @@
     <title>申請内容詳細</title>
   </head>
   <body>
-     <header class="admin-header">
+    <header class="admin-header">
       <h1>Jobridge 問い合わせ内容管理ツール</h1>
       <div class="admin-header-links">
         <a class="header-btn" th:href="@{/admin/top}">管理者トップ</a>
@@ -106,6 +106,36 @@
           <span th:if="${applicationDetail.hasDisabilityCertificate == null}"
             >未登録</span
           >
+        </div>
+      </div>
+
+      <!-- サービス利用実績 -->
+      <h2 class="service-usage-title">サービス利用実績</h2>
+
+      <div class="applicationDetail">
+        <div>
+          <label>利用実績：</label>
+          <span th:if="${!serviceUsageList.isEmpty()}">あり</span>
+          <span th:if="${serviceUsageList.isEmpty()}">なし</span>
+        </div>
+
+        <div>
+          <label>利用回数：</label>
+          <span th:text="${serviceUsageList.size()}"></span>
+          <span>回</span>
+        </div>
+
+        <div th:each="usage : ${serviceUsageList}">
+          <label>利用期間：</label>
+          <span
+            th:text="${#temporals.format(usage.usageStartDate, 'yyyy/MM/dd')}"
+          ></span>
+          <span> ～ </span>
+          <span
+            th:if="${usage.usageEndDate != null}"
+            th:text="${#temporals.format(usage.usageEndDate, 'yyyy/MM/dd')}"
+          ></span>
+          <span th:if="${usage.usageEndDate == null}">利用中</span>
         </div>
       </div>
 
