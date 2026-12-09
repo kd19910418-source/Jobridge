@@ -6,25 +6,31 @@
     <title>管理者画面</title>
   </head>
   <body>
-    <header>
+    <header class="admin-header">
       <h1>Jobridge 問い合わせ内容管理ツール</h1>
+      <div class="admin-header-links">
+        <a class="header-btn" th:href="@{/admin/top}">管理者トップ</a>
+        <a class="header-btn" th:href="@{/admin/logout}">ログアウト</a>
+      </div>
     </header>
 
-    <main>
-      
+    
+<main>
+    <h2>管理者メニュー</h2>
 
-      <div>
-        <a th:href="@{/application/list}">申込情報一覧</a>
-      </div>
-      
-      <div>
-        <a th:href="@{/admin/register}">管理者の新規登録</a>
-      </div>
-      
-      <div>
-        <a th:href="@{/admin/logout}">ログアウト</a>
-      </div>
+    <div class="admin-menu">
+        <a class="admin-menu-item" th:href="@{/application/list}">
+            <span>申込情報一覧</span>
+            <span>申込内容の確認・編集</span>
+        </a>
 
-    </main>
+        <a class="admin-menu-item" th:href="@{/admin/register}">
+            <span>管理者の新規登録</span>
+            <span>新しい管理者アカウントを作成</span>
+        </a>
+    </div>
+
+</main>
+
   </body>
 </html>

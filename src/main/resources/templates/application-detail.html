@@ -6,11 +6,12 @@
     <title>申請内容詳細</title>
   </head>
   <body>
-    <header>
+     <header class="admin-header">
       <h1>Jobridge 問い合わせ内容管理ツール</h1>
-      <form th:action="@{/admin/logout}" method="get">
-        <button type="submit">ログアウト</button>
-      </form>
+      <div class="admin-header-links">
+        <a class="header-btn" th:href="@{/admin/top}">管理者トップ</a>
+        <a class="header-btn" th:href="@{/admin/logout}">ログアウト</a>
+      </div>
     </header>
 
     <main>
@@ -117,7 +118,7 @@
       </a>
 
       <a
-        class="btn"
+        class="btn delete-btn"
         th:href="@{/application/delete/{id}(id=${applicationDetail.applicationId})}"
       >
         申込情報を削除

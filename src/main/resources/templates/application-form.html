@@ -14,6 +14,7 @@
       <h2>見学・相談のお申し込み</h2>
 
       <form
+        class="application-form"
         th:action="@{/application}"
         method="post"
         th:object="${applicationForm}"
@@ -70,7 +71,7 @@
           <p class="error-message" th:errors="*{message}"></p>
         </div>
 
-        <button type="submit">送信する</button>
+        <button class="btn" type="submit">送信する</button>
       </form>
     </main>
   </body>

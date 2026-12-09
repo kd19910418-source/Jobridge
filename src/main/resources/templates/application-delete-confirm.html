@@ -4,37 +4,42 @@
 <head>
     <meta charset="UTF-8">
     <title>申込情報削除確認</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
-    <h1>申込情報削除確認</h1>
+     <header class="admin-header">
+      <h1>Jobridge 問い合わせ内容管理ツール</h1>
+      <div class="admin-header-links">
+        <a class="header-btn" th:href="@{/admin/top}">管理者トップ</a>
+        <a class="header-btn" th:href="@{/admin/logout}">ログアウト</a>
+      </div>
+    </header>
 
-    <p>以下の申込情報を削除してもよろしいですか？</p>
-
-    <p>
-        申込者：
-        <span th:text="${applicationDetail.nameSei}"></span>
-        <span th:text="${applicationDetail.nameMei}"></span>
-    </p>
-
-    <p>
-        申込種別：
-        <span th:text="${applicationDetail.requestType}"></span>
-    </p>
-
-    <p>
-        申込ID：
-        <span th:text="${applicationDetail.applicationId}"></span>
-    </p>
-
-    <form th:action="@{/application/delete/{id}(id=${applicationDetail.applicationId})}"
-          method="post">
-        <button type="submit">はい、削除する</button>
-    </form>
-
-    <a th:href="@{/application/detail/{id}(id=${applicationDetail.applicationId})}">
-        いいえ、詳細画面に戻る
-    </a>
+    <main>
+        <h2>申込情報削除確認</h2>
+        <p>以下の申込情報を削除してもよろしいですか？</p>
+        <p>
+            申込者：
+            <span th:text="${applicationDetail.nameSei}"></span>
+            <span th:text="${applicationDetail.nameMei}"></span>
+        </p>
+        <p>
+            申込種別：
+            <span th:text="${applicationDetail.requestType}"></span>
+        </p>
+        <p>
+            申込ID：
+            <span th:text="${applicationDetail.applicationId}"></span>
+        </p>
+        <form th:action="@{/application/delete/{id}(id=${applicationDetail.applicationId})}"
+              method="post">
+            <button class="btn delete-btn" type="submit">はい、削除する</button>
+        </form>
+        <a class="btn" th:href="@{/application/detail/{id}(id=${applicationDetail.applicationId})}">
+            いいえ、詳細画面に戻る
+        </a>
+    </main>
 
 </body>
 </html>

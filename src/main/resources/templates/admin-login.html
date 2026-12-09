@@ -10,34 +10,32 @@
       <h1>Jobridge 問い合わせ内容管理ツール</h1>
     </header>
 
-    <main>
-      
-      <div>
+    
+<main>
+    <div class="admin-login">
         <h2>管理者ログイン</h2>
+
         <form
-          th:action="@{/admin/login}"
-          th:object="${adminLogin}"
-          method="post"
+            th:action="@{/admin/login}"
+            th:object="${adminLogin}"
+            method="post"
         >
-          <div>
-            <label>ログインID：</label>
-            <input type="text" th:field="*{loginId}" />
-            <p class="error-message" th:errors="*{loginId}"></p>
-          </div>
+            <div>
+                <label>ログインID：</label>
+                <input type="text" th:field="*{loginId}" />
+                <p class="error-message" th:errors="*{loginId}"></p>
+            </div>
 
-          <div>
-            <label>パスワード：</label>
-            <input type="password" th:field="*{password}" />
-            <p class="error-message" th:errors="*{password}"></p>
-          </div>
+            <div>
+                <label>パスワード：</label>
+                <input type="password" th:field="*{password}" />
+                <p class="error-message" th:errors="*{password}"></p>
+            </div>
 
-         
-
-          <button type="submit" class="btn">ログイン</button>
+            <button type="submit" class="btn">ログイン</button>
         </form>
+    </div>
+</main>
 
-      </div>
-
-    </main>
   </body>
 </html>

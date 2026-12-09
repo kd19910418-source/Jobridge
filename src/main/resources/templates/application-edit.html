@@ -7,102 +7,124 @@
   </head>
 
   <body>
-    <header>
+    <header class="admin-header">
       <h1>Jobridge 問い合わせ内容管理ツール</h1>
-     <a th:href="@{/admin/logout}">ログアウト</a>
+      <div class="admin-header-links">
+        <a class="header-btn" th:href="@{/admin/top}">管理者トップ</a>
+        <a class="header-btn" th:href="@{/admin/logout}">ログアウト</a>
+      </div>
     </header>
 
     <main>
       <h2>申込情報編集</h2>
       <div class="application-edit">
-        <form
-          th:action="@{/application/edit}"
-          method="post"
-          th:object="${applicationEdit}"
-        >
-          <input type="hidden" th:field="*{applicantId}" />
-          <input type="hidden" th:field="*{applicationId}" />
+        
+<form
+    th:action="@{/application/edit}"
+    method="post"
+    th:object="${applicationEdit}"
+>
+    <input type="hidden" th:field="*{applicantId}" />
+    <input type="hidden" th:field="*{applicationId}" />
 
-          <div>
-            <label>姓：</label>
-            <input type="text" th:field="*{nameSei}" />
-          </div>
+    <div>
+        <label>姓：</label>
+        <input type="text" th:field="*{nameSei}" />
+        <p class="error-message" th:errors="*{nameSei}"></p>
+    </div>
 
-          <div>
-            <label>名：</label>
-            <input type="text" th:field="*{nameMei}" />
-          </div>
+    <div>
+        <label>名：</label>
+        <input type="text" th:field="*{nameMei}" />
+        <p class="error-message" th:errors="*{nameMei}"></p>
+    </div>
 
-          <div>
-            <label>姓フリガナ：</label>
-            <input type="text" th:field="*{nameSeiKana}" />
-          </div>
+    <div>
+        <label>姓フリガナ：</label>
+        <input type="text" th:field="*{nameSeiKana}" />
+        <p class="error-message" th:errors="*{nameSeiKana}"></p>
+    </div>
 
-          <div>
-            <label>名フリガナ：</label>
-            <input type="text" th:field="*{nameMeiKana}" />
-          </div>
+    <div>
+        <label>名フリガナ：</label>
+        <input type="text" th:field="*{nameMeiKana}" />
+        <p class="error-message" th:errors="*{nameMeiKana}"></p>
+    </div>
 
-          <div>
-            <label>電話番号：</label>
-            <input type="text" th:field="*{phone}" />
-          </div>
+    <div>
+        <label>電話番号：</label>
+        <input type="text" th:field="*{phone}" />
+        <p class="error-message" th:errors="*{phone}"></p>
+    </div>
 
-          <div>
-            <label>メールアドレス：</label>
-            <input type="email" th:field="*{email}" />
-          </div>
-          <div>
-            <label>住所：</label>
-            <input type="text" th:field="*{address}" />
-          </div>
-          <div>
-            <label>生年月日：</label>
-            <input type="date" th:field="*{birthDate}" />
-          </div>
+    <div>
+        <label>メールアドレス：</label>
+        <input type="email" th:field="*{email}" />
+        <p class="error-message" th:errors="*{email}"></p>
+    </div>
 
-          <div>
-            <label>障がいの内容：</label>
-            <textarea th:field="*{disabilityDetails}"></textarea>
-          </div>
+    <div>
+        <label>住所：</label>
+        <input type="text" th:field="*{address}" />
+    </div>
 
-          <div>
-            <label>障がい者手帳：</label>
-            <select th:field="*{hasDisabilityCertificate}">
-              <option value="">未登録</option>
-              <option value="true">有</option>
-              <option value="false">無</option>
-            </select>
-          </div>
+    <div>
+        <label>生年月日：</label>
+        <input type="date" th:field="*{birthDate}" />
+    </div>
 
-          <!-- 申込情報 -->
+    <div>
+        <label>障がいの内容：</label>
+        <textarea th:field="*{disabilityDetails}"></textarea>
+    </div>
 
-          <div>
-            <label>申込種別：</label>
-            <input type="text" th:field="*{requestType}" />
-          </div>
+    <div>
+        <label>障がい者手帳：</label>
+        <select th:field="*{hasDisabilityCertificate}">
+            <option value="">未登録</option>
+            <option value="true">有</option>
+            <option value="false">無</option>
+        </select>
+    </div>
 
-          <div>
-            <label>問い合わせ内容：</label>
-            <textarea th:field="*{message}"></textarea>
-          </div>
+    <!-- 申込情報 -->
 
-          <div>
-            <label>来所予定日時：</label>
-            <input type="datetime-local" th:field="*{visitDatetime}" />
-          </div>
+    <div>
+        <label>申込種別：</label>
+        <input type="text" th:field="*{requestType}" />
+        <p class="error-message" th:errors="*{requestType}"></p>
+    </div>
 
-          <div>
-            <label>ステータス：</label>
-            <select th:field="*{status}">
-              <option value="新規受付">新規受付</option>
-              <option value="対応中">対応中</option>
-              <option value="完了">完了</option>
-            </select>
-          </div>
+    <div>
+        <label>問い合わせ内容：</label>
+        <textarea th:field="*{message}"></textarea>
+        <p class="error-message" th:errors="*{message}"></p>
+    </div>
 
-          <button class="btn" type="submit">更新する</button>
-        </form>
+    <div>
+        <label>来所予定日時：</label>
+        <input type="datetime-local" th:field="*{visitDatetime}" />
+    </div>
+
+    <div>
+        <label>ステータス：</label>
+        <select th:field="*{status}">
+            <option value="新規受付">新規受付</option>
+            <option value="対応中">対応中</option>
+            <option value="完了">完了</option>
+        </select>
+        <p class="error-message" th:errors="*{status}"></p>
+    </div>
+
+    <div class="edit-actions">
+        <a class="btn"
+           th:href="@{/application/detail/{id}(id=${applicationEdit.applicationId})}">
+            詳細に戻る
+        </a>
+        <button class="btn" type="submit">更新する</button>
+    </div>
+</form>
+
       </div>
     </main>
   </body>

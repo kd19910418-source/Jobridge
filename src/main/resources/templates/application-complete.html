@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html>
   <head>
@@ -10,10 +11,16 @@
       <h1>お申し込みありがとうございます</h1>
     </header>
 
-    <main>
-      <p>申込を受け付けました。</p>
-    </main>
+    <main class="complete-main">
+      <div class="complete-content">
+        <h2>お申し込みを受け付けました</h2>
+        <p>お問い合わせいただき、ありがとうございます。</p>
+        <p>内容を確認のうえ、担当者よりご連絡いたします。</p>
 
-    <a th:href="@{/application}"> 申込フォームに戻る </a>
+        <a class="btn" th:href="@{/application}">
+          申込フォームに戻る
+        </a>
+      </div>
+    </main>
   </body>
 </html>

@@ -6,8 +6,12 @@
     <title>ログアウト確認</title>
 </head>
 <body>
-    <header>
-        <h1>Jobridge 問い合わせ内容管理ツール</h1>
+    <header class="admin-header">
+      <h1>Jobridge 問い合わせ内容管理ツール</h1>
+      <div class="admin-header-links">
+        <a class="header-btn" th:href="@{/admin/top}">管理者トップ</a>
+        <a class="header-btn" th:href="@{/admin/logout}">ログアウト</a>
+      </div>
     </header>
 
     <main>
@@ -16,10 +20,10 @@
         <p>ログアウトしますか？</p>
 
         <form th:action="@{/admin/logout}" method="post">
-            <button type="submit">はい（ログアウト）</button>
+            <button class="btn" type="submit">はい（ログアウト）</button>
         </form>
 
-        <a th:href="@{/admin/top}">いいえ (管理者トップページへ戻る)</a>
+        <a class="btn" th:href="@{/admin/top}">いいえ (管理者トップページへ戻る)</a>
     </main>
 </body>
 </html>

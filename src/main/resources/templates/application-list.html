@@ -5,24 +5,30 @@
     <link rel="stylesheet" th:href="@{/css/style.css}" />
     <title>申込情報一覧</title>
   </head>
+
   <body>
-    <header>
-      <h1>>Jobridge 問い合わせ内容管理ツール</h1>
-      <a th:href="@{/admin/logout}">ログアウト</a>
+    <header class="admin-header">
+      <h1>Jobridge 問い合わせ内容管理ツール</h1>
+      <div class="admin-header-links">
+        <a class="header-btn" th:href="@{/admin/top}">管理者トップ</a>
+        <a class="header-btn" th:href="@{/admin/logout}">ログアウト</a>
+      </div>
     </header>
 
     <main>
-      <div>
+      <div class="list-container">
         <h2>申込情報一覧</h2>
 
         <table class="applicationList-table">
           <thead>
-            <th>申請日時</th>
-            <th>氏名</th>
-            <th>電話番号</th>
-            <th>申込種別</th>
-            <th>状況</th>
-            <th>詳細</th>
+            <tr>
+              <th>申請日時</th>
+              <th>氏名</th>
+              <th>電話番号</th>
+              <th>申込種別</th>
+              <th>状況</th>
+              <th>詳細</th>
+            </tr>
           </thead>
           <tbody>
             <tr th:each="list : ${applicationList}">
