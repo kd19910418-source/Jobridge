@@ -39,7 +39,6 @@ public class ApplicationService {
 				//データベースへの変更を確定
 				conn.commit();
 
-
 			} catch (Exception e) {
 				//エラー出たらロールバック
 				conn.rollback();
@@ -49,94 +48,102 @@ public class ApplicationService {
 			throw new IllegalStateException("申込情報の登録に失敗しました", e);
 		}
 	}
-	
 
-	//申込リスト取得
+	// 申込リスト取得（検索条件なし）
 	public List<ApplicationListDto> getApplicationList() {
 
+		return getApplicationList(null, null, null);
+	}
+
+	// 申込リスト取得（検索条件あり）
+	public List<ApplicationListDto> getApplicationList(
+			String name,
+			String requestType,
+			String status) {
+
 		try (Connection conn = dao.getConnection()) {
-			return dao.selectApplicationList(conn);
+
+			return dao.selectApplicationList(
+					conn, name, requestType, status);
 
 		} catch (SQLException e) {
-			throw new IllegalStateException("申込リストの取得に失敗しました", e);
+
+			throw new IllegalStateException(
+					"申込リストの取得に失敗しました", e);
 		}
 	}
-	
-	
+
 	//申込詳細取得
-	public ApplicationDetailDto getApplicationDetail(Integer id){
-		
-		try(Connection conn = dao.getConnection()){
+	public ApplicationDetailDto getApplicationDetail(Integer id) {
+
+		try (Connection conn = dao.getConnection()) {
 			return dao.selectApplicationDetail(conn, id);
-			
+
 		} catch (SQLException e) {
-			throw new IllegalStateException("詳細情報の取得に失敗しました",  e);
+			throw new IllegalStateException("詳細情報の取得に失敗しました", e);
 		}
 	}
-	
-	
+
 	//編集結果反映
 	public void updateApplication(ApplicationEditForm form) {
-		
-		
-		try(Connection conn = dao.getConnection()){
-			
+
+		try (Connection conn = dao.getConnection()) {
+
 			//自動コミットモードの解除
 			conn.setAutoCommit(false);
-			
+
 			try {
-				
-			dao.updateApplicant(conn, form);
-			dao.updateApplication(conn, form);
-			
-			//データベースへの変更を確定
-			conn.commit();
-			
-			} catch(Exception e) {
-				
+
+				dao.updateApplicant(conn, form);
+				dao.updateApplication(conn, form);
+
+				//データベースへの変更を確定
+				conn.commit();
+
+			} catch (Exception e) {
+
 				//エラー出たらロールバック
 				conn.rollback();
 				throw e;
-				
+
 			}
-			
-		} catch(SQLException e) {
-			
+
+		} catch (SQLException e) {
+
 			throw new IllegalStateException("情報の更新に失敗しました", e);
-			
+
 		}
-		
+
 	}
-	
-	
+
 	// 申込情報削除
 	public void deleteApplication(Integer applicationId) {
 
-	    try (Connection conn = dao.getConnection()) {
+		try (Connection conn = dao.getConnection()) {
 
-	        // 自動コミットモードの解除
-	        conn.setAutoCommit(false);
+			// 自動コミットモードの解除
+			conn.setAutoCommit(false);
 
-	        try {
+			try {
 
-	            // 申込情報を削除
-	            dao.deleteApplication(conn, applicationId);
+				// 申込情報を削除
+				dao.deleteApplication(conn, applicationId);
 
-	            // データベースへの変更を確定
-	            conn.commit();
+				// データベースへの変更を確定
+				conn.commit();
 
-	        } catch (Exception e) {
+			} catch (Exception e) {
 
-	            // エラーが出たらロールバック
-	            conn.rollback();
-	            throw e;
+				// エラーが出たらロールバック
+				conn.rollback();
+				throw e;
 
-	        }
+			}
 
-	    } catch (SQLException e) {
+		} catch (SQLException e) {
 
-	        throw new IllegalStateException("申込情報の削除に失敗しました", e);
+			throw new IllegalStateException("申込情報の削除に失敗しました", e);
 
-	    }
+		}
 	}
 }

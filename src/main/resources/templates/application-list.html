@@ -19,6 +19,53 @@
       <div class="list-container">
         <h2>申込情報一覧</h2>
 
+        <!-- 申込検索フォーム -->
+        <form th:action="@{/application/list}" method="get" class="search-form">
+          <!-- 氏名検索 -->
+          <input
+            type="text"
+            name="name"
+            placeholder="氏名で検索"
+            th:value="${name}"
+          />
+
+          <!-- 申込種別検索 -->
+          <select name="requestType">
+            <option value="">すべての申込種別</option>
+            <option value="見学希望" th:selected="${requestType == '見学希望'}">
+              見学希望
+            </option>
+            <option
+              value="お問い合わせ"
+              th:selected="${requestType == 'お問い合わせ'}"
+            >
+              お問い合わせ
+            </option>
+            <option
+              value="サービス利用相談"
+              th:selected="${requestType == 'サービス利用相談'}"
+            >
+              サービス利用相談
+            </option>
+          </select>
+
+          <!-- ステータス検索 -->
+          <select name="status">
+            <option value="">すべての状況</option>
+            <option value="新規受付" th:selected="${status == '新規受付'}">
+              新規受付
+            </option>
+            <option value="対応中" th:selected="${status == '対応中'}">
+              対応中
+            </option>
+            <option value="完了" th:selected="${status == '完了'}">完了</option>
+          </select>
+
+          <button type="submit">検索</button>
+
+          <a th:href="@{/application/list}">検索条件をクリア</a>
+        </form>
+
         <table class="applicationList-table">
           <thead>
             <tr>

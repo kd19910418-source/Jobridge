@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.demo.form.ApplicationEditForm;
 import com.example.demo.form.ApplicationForm;
@@ -58,16 +59,27 @@ public class ApplicationController {
 		return "application-complete";
 	}
 
-	//申込情報一覧表示
+	// 申込情報一覧表示・検索
 	@GetMapping("/application/list")
-	public String getApplicationList(Model model) {
-		
-		List<ApplicationListDto> list = service.getApplicationList();
+	public String getApplicationList(
+	        @RequestParam(required = false) String name,
+	        @RequestParam(required = false) String requestType,
+	        @RequestParam(required = false) String status,
+	        Model model) {
 
-		//HTMLに表示できるようにmodelに格納
-		model.addAttribute("applicationList", list);
+	    // 検索条件に応じて申込リストを取得
+	    List<ApplicationListDto> list =
+	            service.getApplicationList(name, requestType, status);
 
-		return "application-list";
+	    // HTMLに表示するデータをModelに格納
+	    model.addAttribute("applicationList", list);
+
+	    // 検索条件も画面に渡す
+	    model.addAttribute("name", name);
+	    model.addAttribute("requestType", requestType);
+	    model.addAttribute("status", status);
+
+	    return "application-list";
 	}
 	
 	

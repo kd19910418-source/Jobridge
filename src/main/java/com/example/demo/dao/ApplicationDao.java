@@ -115,42 +115,81 @@ public class ApplicationDao {
 		}
 	}
 
-	//申込情報一覧のデータSELECT
-	public List<ApplicationListDto> selectApplicationList(Connection conn)
-			throws SQLException {
+	// 申込情報一覧のデータSELECT（検索条件付き）
+	public List<ApplicationListDto> selectApplicationList(
+	        Connection conn,
+	        String name,
+	        String requestType,
+	        String status) throws SQLException {
 
-		String sql = "SELECT `applications`.`application_id` AS 申込ID,\r\n"
-				+ "`applications`.`received_at` AS 受付日,\r\n"
-				+ "CONCAT(`applications`.`name_sei`,\" \",`applications`.`name_mei`) AS 氏名,\r\n"
-				+ "`applications`.`phone` AS 電話番号,\r\n"
-				+ "`applications`.`request_type` AS 申込種別,\r\n"
-				+ "`applications`.`status` AS ステータス\r\n"
-				+ "FROM `applications`\r\n"
-				+ "ORDER BY `applications`.`received_at` DESC";
+	    StringBuilder sql = new StringBuilder();
 
-		try (PreparedStatement pStmt = conn.prepareStatement(sql)) {
+	    sql.append("SELECT `applications`.`application_id` AS 申込ID, ");
+	    sql.append("`applications`.`received_at` AS 受付日, ");
+	    sql.append("CONCAT(`applications`.`name_sei`, ' ', `applications`.`name_mei`) AS 氏名, ");
+	    sql.append("`applications`.`phone` AS 電話番号, ");
+	    sql.append("`applications`.`request_type` AS 申込種別, ");
+	    sql.append("`applications`.`status` AS ステータス ");
+	    sql.append("FROM `applications` ");
+	    sql.append("WHERE 1=1 ");
 
-			//selectを実行
-			try (ResultSet rs = pStmt.executeQuery()) {
+	    // 氏名が入力されている場合
+	    if (name != null && !name.isBlank()) {
+	        sql.append("AND (CONCAT(`applications`.`name_sei`, `applications`.`name_mei`) LIKE ? ");
+	        sql.append("OR CONCAT(`applications`.`name_sei`, ' ', `applications`.`name_mei`) LIKE ?) ");
+	    }
 
-				//結果を入れるListの準備
-				List<ApplicationListDto> list = new ArrayList<>();
+	    // 申込種別が選択されている場合
+	    if (requestType != null && !requestType.isBlank()) {
+	        sql.append("AND `applications`.`request_type` = ? ");
+	    }
 
-				//結果の取り出し(dtoインスタンスを作り、listに格納していく)
-				while (rs.next()) {
-					ApplicationListDto dto = new ApplicationListDto();
-					dto.setApplicationId(rs.getInt("申込ID"));
-					dto.setReceivedAt(rs.getTimestamp("受付日").toLocalDateTime());
-					dto.setName(rs.getString("氏名"));
-					dto.setPhone(rs.getString("電話番号"));
-					dto.setRequestType(rs.getString("申込種別"));
-					dto.setStatus(rs.getString("ステータス"));
-					list.add(dto);
-				}
-				return list;
-			}
+	    // ステータスが選択されている場合
+	    if (status != null && !status.isBlank()) {
+	        sql.append("AND `applications`.`status` = ? ");
+	    }
 
-		}
+	    sql.append("ORDER BY `applications`.`received_at` DESC");
+
+	    try (PreparedStatement pStmt = conn.prepareStatement(sql.toString())) {
+
+	        int index = 1;
+
+	        // 検索条件をセット
+	        if (name != null && !name.isBlank()) {
+	            String keyword = "%" + name.replace(" ", "").replace("　", "") + "%";
+	            pStmt.setString(index++, keyword);
+	            pStmt.setString(index++, "%" + name + "%");
+	        }
+
+	        if (requestType != null && !requestType.isBlank()) {
+	            pStmt.setString(index++, requestType);
+	        }
+
+	        if (status != null && !status.isBlank()) {
+	            pStmt.setString(index++, status);
+	        }
+
+	        try (ResultSet rs = pStmt.executeQuery()) {
+
+	            List<ApplicationListDto> list = new ArrayList<>();
+
+	            while (rs.next()) {
+	                ApplicationListDto dto = new ApplicationListDto();
+
+	                dto.setApplicationId(rs.getInt("申込ID"));
+	                dto.setReceivedAt(rs.getTimestamp("受付日").toLocalDateTime());
+	                dto.setName(rs.getString("氏名"));
+	                dto.setPhone(rs.getString("電話番号"));
+	                dto.setRequestType(rs.getString("申込種別"));
+	                dto.setStatus(rs.getString("ステータス"));
+
+	                list.add(dto);
+	            }
+
+	            return list;
+	        }
+	    }
 	}
 
 	//申請者詳細画面のデータSELECT

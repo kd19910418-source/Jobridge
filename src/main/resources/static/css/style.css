@@ -348,6 +348,25 @@ h2 {
   background-color: #174574;
 }
 
+/* 申込検索フォーム */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-form input,
+.search-form select {
+  padding: 8px;
+  font-size: 14px;
+}
+
+.search-form button {
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
 /* --------------------------------------------------------- */
 /* 詳細画面 */
 /* --------------------------------------------------------- */
