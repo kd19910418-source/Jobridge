@@ -77,6 +77,7 @@
               <th>詳細</th>
             </tr>
           </thead>
+          
           <tbody>
             <tr th:each="list : ${applicationList}">
               <td
@@ -103,7 +104,14 @@
                 </a>
               </td>
             </tr>
+
+            <tr th:if="${#lists.isEmpty(applicationList)}">
+              <td colspan="6" style="text-align: center">
+                該当する申込情報はありません。
+              </td>
+            </tr>
           </tbody>
+
         </table>
       </div>
     </main>
