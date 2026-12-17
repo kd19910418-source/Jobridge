@@ -8,6 +8,16 @@ Jobridgeは、福祉サービス事業所への見学・利用相談などの申
 
 JavaとSpring Bootを使用し、Controller・Service・DAOの3層構造を意識して開発しました。
 
+## 設計資料
+
+- [要件定義書（PDF）](docs/requirements/Jobridge_要件定義書.pdf)
+
+## データベース設計
+
+ER図では、管理者・申込者・申込情報・サービス利用履歴の4テーブルの構成と関連を示しています。
+
+![ER図](docs/er-diagram.png)
+
 ## 画面イメージ
 
 ### 1. 利用者向け申込フォーム
@@ -120,15 +130,6 @@ MySQL / MariaDB
 - **DAO**：SQLの実行、データベースとの接続・データ取得
 
 データベースへのアクセスにはJDBCとPreparedStatementを使用しています。
-
-## データベース
-
-| テーブル名 | 用途 |
-| --- | --- |
-| admin_users | 管理者情報 |
-| applicants | 申込者情報 |
-| applications | 申込情報 |
-| service_usages | サービス利用履歴 |
 
 ## 開発で意識したこと
 
